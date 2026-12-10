@@ -3,8 +3,8 @@
 | Thông tin | Chi tiết |
 | :--- | :--- |
 | **Họ và tên sinh viên** | **Hoàng Đình Hiếu** |
-| **Mã số sinh viên (MSSV)** | `K235480106025` |
-| **Lớp hành chính** | `K59.KTP.K01` |
+| **Mã số sinh viên** | `K235480106025` |
+| **Lớp** | `K59.KTP.K01` |
 | **Học phần** | Phát triển ứng dụng trên thiết bị di động |
 | **Đề tài thực hành** | Ứng dụng 3 màn hình giải phương trình bậc nhất `ax + b = 0` |
 | **Công cụ sử dụng** | MIT App Inventor 2, Máy ảo Android (LDPlayer) & Điện thoại Android thật |
