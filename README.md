@@ -23,10 +23,10 @@
 >
 > **Yêu cầu trọng tâm & Thực nghiệm triển khai:**
 > - Chọn **bài toán siêu dễ**; cốt lõi là **hiểu công cụ** và **trình bày theo kiểu hướng dẫn để người khác đọc vào thấy công cụ này dễ sử dụng (easy)**.
-> - Khi xuất kết quả được **file `.APK`** $\Rightarrow$ làm gì với nó? Được **mã `QR`** $\Rightarrow$ làm gì với nó?
+> - Khi xuất kết quả được **file `.APK`** ⇒ làm gì với nó? Được **mã `QR`** ⇒ làm gì với nó?
 > - **Cài đặt phần mềm chạy mô phỏng được `.APK`**: cài file `.APK` vào máy ảo này để kiểm thử.
 > - **Cài đặt trên điện thoại thật Android**.
-> - **Sử dụng thành quả vừa cài đặt**: trực tiếp tương tác với giao diện $\Rightarrow$ nhận về kết quả $\Rightarrow$ **đánh giá kết quả**.
+> - **Sử dụng thành quả vừa cài đặt**: trực tiếp tương tác với giao diện ⇒ nhận về kết quả ⇒ **đánh giá kết quả**.
 
 ### Bảng đối chiếu mức độ hoàn thành yêu cầu đề bài
 
@@ -90,13 +90,13 @@ Khi chuyển sang `Blocks`, các câu lệnh được phân màu rõ ràng theo 
 
 ### 2.1. Lựa chọn "bài toán siêu dễ" và Kiến trúc điều hướng 3 màn hình
 
-#### A. Bài toán lựa chọn: Giải phương trình bậc nhất một ẩn $ax + b = 0$
-- **Input:** Hai hệ số thực $a$ và $b$ do người dùng nhập từ bàn phím.
+#### A. Bài toán lựa chọn: Giải phương trình bậc nhất một ẩn `ax + b = 0`
+- **Input:** Hai hệ số thực `a` và `b` do người dùng nhập từ bàn phím.
 - **Thuật toán biện luận & Output:**
-  - Nếu bỏ trống hoặc nhập ký tự không phải số $\rightarrow$ Nhắc người dùng nhập số hợp lệ.
-  - Nếu $a = 0$ và $b = 0 \rightarrow$ Phương trình có **vô số nghiệm**.
-  - Nếu $a = 0$ và $b \neq 0 \rightarrow$ Phương trình **vô nghiệm**.
-  - Nếu $a \neq 0 \rightarrow$ Phương trình có **nghiệm duy nhất** $x = \dfrac{-b}{a} = \dfrac{0 - b}{a}$.
+  - Nếu bỏ trống hoặc nhập ký tự không phải số → Nhắc người dùng nhập số hợp lệ.
+  - Nếu `a = 0` và `b = 0` → Phương trình có **vô số nghiệm**.
+  - Nếu `a = 0` và `b ≠ 0` → Phương trình **vô nghiệm**.
+  - Nếu `a ≠ 0` → Phương trình có **nghiệm duy nhất** `x = -b / a = (0 - b) / a`.
 - **Lý do lựa chọn:** Đây là bài toán toán học cơ bản ai cũng nắm rõ công thức, giúp người đọc tập trung hoàn toàn vào việc học cách dùng MIT App Inventor, nhưng đồng thời có đủ các trường hợp biên để kiểm thử và đánh giá chất lượng phần mềm.
 
 #### B. Sơ đồ luồng điều hướng 3 màn hình của ứng dụng
@@ -137,8 +137,8 @@ Khởi tạo dự án mới với tên `GiaiPTBacNhat`. Trên `Screen1`, chỉnh
 
 #### Bước 2: Lắp ghép khối lệnh (`Blocks`) cho `Screen1`
 Chuyển sang chế độ **`Blocks`**, lắp 2 khối sự kiện khi người dùng chạm vào 2 nút bấm:
-- `when btnVaoGiaiToan.Click do` $\rightarrow$ `open another screen screenName ("Screen3")`
-- `when btnXemTacGia.Click do` $\rightarrow$ `open another screen screenName ("Screen2")`
+- `when btnVaoGiaiToan.Click do` → `open another screen screenName ("Screen3")`
+- `when btnXemTacGia.Click do` → `open another screen screenName ("Screen2")`
 
 <p align="center">
   <img src="./Image/03_M%C3%A0n%20h%C3%ACnh%201%20kh%E1%BB%91i%20l%E1%BB%87nh%20trang%20ch%E1%BB%A7.png" alt="Hình 2: Khối lệnh Blocks điều hướng trên Screen1" width="880" />
@@ -166,7 +166,7 @@ Nhấn nút **`+`** cạnh mục `Screens` để tạo `Screen2` (`Title = "Thô
 
 #### Bước 2: Lắp ghép khối lệnh (`Blocks`) cho `Screen2` & Lưu ý quản lý bộ nhớ
 Trên `Screen2`, lắp khối lệnh cho nút quay lại:
-- `when btnQuayLai.Click do` $\rightarrow$ **`close screen`**
+- `when btnQuayLai.Click do` → **`close screen`**
 
 > 📌 **Điểm nhấn kỹ thuật ("Hiểu sâu công cụ"):**
 > Khi quay từ màn hình phụ (`Screen2` hoặc `Screen3`) trở về `Screen1`, ta sử dụng khối lệnh **`close screen`** thay vì gọi lại `open another screen ("Screen1")`. Trong kiến trúc Android, mỗi lệnh `open another screen` sẽ tạo mới một *Activity* đè lên đỉnh ngăn xếp (*Back Stack*). Nếu gọi `open another screen ("Screen1")` lặp đi lặp lại, hàng chục bản sao `Screen1` sẽ tích tụ gây tốn RAM và có thể làm tràn bộ nhớ. Dùng `close screen` giúp giải phóng màn hình hiện tại và trở về đúng `Screen1` gốc một cách tối ưu nhất.
@@ -187,8 +187,8 @@ Nhấn nút **`+`** tạo `Screen3` (`Title = "Giải phương trình ax + b = 0
 | Thành phần (`Palette`) | Tên đặt lại (`Components`) | Cấu hình thuộc tính chính (`Properties`) | Vai trò |
 | :--- | :--- | :--- | :--- |
 | `Label` | `Label1` | `Text`: `"Phương trình: ax + b = 0"`, `FontBold`: ✓, `FontSize`: `18` | Nhắc công thức tổng quát |
-| `TextBox` | `txtHeSoA` | `Hint`: `"Nhập hệ số a (ví dụ: 2)"`, `Width`: `Fill parent`, `FontSize`: `16` | **Input** hệ số $a$ |
-| `TextBox` | `txtHeSoB` | `Hint`: `"Nhập hệ số b (ví dụ: -4)"`, `Width`: `Fill parent`, `FontSize`: `16` | **Input** hệ số $b$ |
+| `TextBox` | `txtHeSoA` | `Hint`: `"Nhập hệ số a (ví dụ: 2)"`, `Width`: `Fill parent`, `FontSize`: `16` | **Input** hệ số `a` |
+| `TextBox` | `txtHeSoB` | `Hint`: `"Nhập hệ số b (ví dụ: -4)"`, `Width`: `Fill parent`, `FontSize`: `16` | **Input** hệ số `b` |
 | `Button` | `btnGiai` | `Text`: `"Giải phương trình"`, `BackgroundColor`: `Blue`, `TextColor`: `White`, `Shape`: `rounded` | **Nút Giải** bài toán |
 | `Label` *(trong khung Output)* | `lblKetQua` | `Text`: `"Kết quả sẽ hiển thị tại đây"`, `FontBold`: ✓, `Width`: `Fill parent` | **Output** hiển thị kết quả |
 | `Button` | `btnXoa` | `Text`: `"Nhập lại"`, `BackgroundColor`: `White`, `Shape`: `rounded` | Xóa nhanh dữ liệu cũ |
@@ -206,10 +206,10 @@ Nhấn nút **`+`** tạo `Screen3` (`Title = "Giải phương trình ax + b = 0
 Trên `Screen3`, chúng ta xây dựng 3 khối sự kiện mạch lạc (sử dụng một cấu trúc `if / else if / else if / else` phẳng duy nhất, không lồng nhau phức tạp, giúp người mới nhìn vào hiểu ngay thuật toán):
 
 1. **Sự kiện `when btnGiai.Click do` (Kiểm tra dữ liệu & Biện luận phương trình):**
-   - **Nhánh `if` (Bắt lỗi bỏ trống hoặc nhập sai kiểu dữ liệu):** Kiểm tra `not (is number? txtHeSoA.Text) or not (is number? txtHeSoB.Text)`. Nếu vi phạm $\rightarrow$ Gán `lblKetQua.Text = "Vui lòng nhập đầy đủ số hợp lệ cho a và b!"`.
-   - **Nhánh `else if` 1 ($a = 0$ và $b = 0$):** Kiểm tra `(txtHeSoA.Text = 0) and (txtHeSoB.Text = 0)` $\rightarrow$ Gán `lblKetQua.Text = "Kết quả: Phương trình có vô số nghiệm."`.
-   - **Nhánh `else if` 2 ($a = 0, b \neq 0$):** Kiểm tra `txtHeSoA.Text = 0` *(vì nhánh trên đã loại trừ trường hợp $b = 0$)* $\rightarrow$ Gán `lblKetQua.Text = "Kết quả: Phương trình vô nghiệm."`.
-   - **Nhánh `else` ($a \neq 0$):** Dùng khối `join` ghép chuỗi `"Kết quả: Nghiệm duy nhất x = "` với giá trị phép tính `(0 - txtHeSoB.Text) / txtHeSoA.Text` và xuất ra `lblKetQua.Text`.
+   - **Nhánh `if` (Bắt lỗi bỏ trống hoặc nhập sai kiểu dữ liệu):** Kiểm tra `not (is number? txtHeSoA.Text) or not (is number? txtHeSoB.Text)`. Nếu vi phạm → Gán `lblKetQua.Text = "Vui lòng nhập đầy đủ số hợp lệ cho a và b!"`.
+   - **Nhánh `else if` 1 (`a = 0` và `b = 0`):** Kiểm tra `(txtHeSoA.Text = 0) and (txtHeSoB.Text = 0)` → Gán `lblKetQua.Text = "Kết quả: Phương trình có vô số nghiệm."`.
+   - **Nhánh `else if` 2 (`a = 0, b ≠ 0`):** Kiểm tra `txtHeSoA.Text = 0` *(vì nhánh trên đã loại trừ trường hợp `b = 0`)* → Gán `lblKetQua.Text = "Kết quả: Phương trình vô nghiệm."`.
+   - **Nhánh `else` (`a ≠ 0`):** Dùng khối `join` ghép chuỗi `"Kết quả: Nghiệm duy nhất x = "` với giá trị phép tính `(0 - txtHeSoB.Text) / txtHeSoA.Text` và xuất ra `lblKetQua.Text`.
 2. **Sự kiện `when btnXoa.Click do`:** Đặt lại `txtHeSoA.Text = ""`, `txtHeSoB.Text = ""` và khôi phục dòng thông báo mặc định cho `lblKetQua.Text`.
 3. **Sự kiện `when btnQuayLai.Click do`:** Thực thi `close screen` để trở về `Screen1`.
 
@@ -223,7 +223,7 @@ Trên `Screen3`, chúng ta xây dựng 3 khối sự kiện mạch lạc (sử d
 
 ## PHẦN 3. ĐÓNG GÓI ỨNG DỤNG – FILE `.APK` LÀM GÌ VỚI NÓ? MÃ `QR` LÀM GÌ VỚI NÓ?
 
-Sau khi hoàn thiện cả 3 màn hình, trên thanh công cụ trên cùng của MIT App Inventor, nhấn chọn **`Build` $\rightarrow$ `Android App (.apk)`**. Máy chủ đám mây của MIT tiến hành biên dịch toàn bộ giao diện và các khối lệnh thành gói ứng dụng Android gốc và hiển thị hộp thoại kết quả gồm **nút `Download .apk now`** cùng **một mã `QR`**:
+Sau khi hoàn thiện cả 3 màn hình, trên thanh công cụ trên cùng của MIT App Inventor, nhấn chọn **`Build` → `Android App (.apk)`**. Máy chủ đám mây của MIT tiến hành biên dịch toàn bộ giao diện và các khối lệnh thành gói ứng dụng Android gốc và hiển thị hộp thoại kết quả gồm **nút `Download .apk now`** cùng **một mã `QR`**:
 
 <p align="center">
   <img src="./Image/08_Xu%E1%BA%A5t%20file%20apk%20v%C3%A0%20m%C3%A3%20qr.png" alt="Hình 7: Kết quả Build ứng dụng xuất ra nút tải file APK và Mã QR" width="880" />
@@ -231,17 +231,17 @@ Sau khi hoàn thiện cả 3 màn hình, trên thanh công cụ trên cùng củ
   <em>Hình 7: Hộp thoại kết quả sau khi nhấn Build → Android App (.apk) với nút tải file .APK và mã QR cài đặt.</em>
 </p>
 
-### 3.1. Kết quả được File `.APK` $\Rightarrow$ Bản chất là gì và làm gì với nó?
+### 3.1. Kết quả được File `.APK` ⇒ Bản chất là gì và làm gì với nó?
 - **Bản chất:** File `.apk` (*Android Package Kit*, ở đây là `GiaiPTBacNhat.apk`) là **tệp tin bộ cài đặt ứng dụng độc lập** của hệ điều hành Android — đóng vai trò tương tự như tệp `.exe` hoặc `.msi` dùng để cài phần mềm trên Windows. Bên trong tệp `.apk` đã được nén đầy đủ mã thực thi Dalvik/ART, tài nguyên giao diện và chữ ký số của ứng dụng.
 - **Chúng ta làm gì với file `.APK`?**
   1. **Cài đặt vào phần mềm giả lập Android (Máy ảo) trên máy tính:** Nhấn `Download .apk now` để tải `GiaiPTBacNhat.apk` về máy tính, sau đó nạp trực tiếp vào máy ảo (như **LDPlayer**, BlueStacks, NoxPlayer...) để chạy mô phỏng ngay trên PC.
   2. **Lưu trữ lâu dài và phân phối tự do:** Có thể đính kèm file `.apk` lên kho mã nguồn GitHub, lưu vào USB, Google Drive hoặc gửi trực tiếp qua Zalo, Email cho giảng viên và bạn bè. Người nhận chỉ cần tải file `.apk` về điện thoại Android là cài đặt và sử dụng offline vĩnh viễn mà không cần truy cập lại MIT App Inventor.
   3. **Chép sang điện thoại thật để cài đặt thủ công:** Chuyển file từ máy tính sang điện thoại qua cáp USB hoặc ứng dụng nhắn tin khi điện thoại không tiện quét camera.
 
-### 3.2. Kết quả được Mã `QR` $\Rightarrow$ Bản chất là gì và làm gì với nó?
+### 3.2. Kết quả được Mã `QR` ⇒ Bản chất là gì và làm gì với nó?
 - **Bản chất:** Mã `QR` (*Quick Response Code*) xuất hiện trong hộp thoại `Build` là mã vạch hai chiều được mã hóa từ một **đường dẫn tải trực tiếp (Direct Download URL)** trỏ tới file `GiaiPTBacNhat.apk` vừa được biên dịch tạm thời trên máy chủ MIT.
 - **Chúng ta làm gì với Mã `QR`?**
-  1. **Cài đặt không dây siêu tốc lên điện thoại Android thật:** Không cần dây cáp USB hay gửi file qua trung gian, người dùng chỉ cần cầm điện thoại Android mở trình quét mã (Camera mặc định, Google Lens, Zalo hoặc ứng dụng *MIT AI2 Companion*), hướng camera vào mã QR trên màn hình laptop $\rightarrow$ trình duyệt điện thoại sẽ tự động tải ngay gói `GiaiPTBacNhat.apk` về máy để cài đặt trong vài giây.
+  1. **Cài đặt không dây siêu tốc lên điện thoại Android thật:** Không cần dây cáp USB hay gửi file qua trung gian, người dùng chỉ cần cầm điện thoại Android mở trình quét mã (Camera mặc định, Google Lens, Zalo hoặc ứng dụng *MIT AI2 Companion*), hướng camera vào mã QR trên màn hình laptop → trình duyệt điện thoại sẽ tự động tải ngay gói `GiaiPTBacNhat.apk` về máy để cài đặt trong vài giây.
   2. **Lưu ý quan trọng về thời hạn hiệu lực (2 giờ):** Như dòng ghi chú của MIT ngay dưới hộp thoại (*"This link and barcode are only valid for 2 hours"*), mã QR ở bước `Build` **chỉ có hiệu lực trong vòng 2 tiếng** kể từ lúc tạo để tối ưu tài nguyên máy chủ MIT. Sau 2 tiếng, đường link trong mã QR sẽ hết hạn (muốn quét lại phải bấm `Build` lại, trong khi file `.apk` đã tải về ổ cứng thì sử dụng được mãi mãi).
 
 ### 3.3. Bảng phân biệt 2 loại Mã QR trong MIT App Inventor (Tránh nhầm lẫn phổ biến)
@@ -262,16 +262,16 @@ Sau khi hoàn thiện cả 3 màn hình, trên thanh công cụ trên cùng củ
 1. **Bước 1 – Khởi động máy ảo:** Cài đặt và mở trình giả lập Android **LDPlayer** trên máy tính Windows, đợi hệ điều hành Android ảo khởi động vào màn hình chính (*Home Screen*).
 2. **Bước 2 – Nạp gói `GiaiPTBacNhat.apk` vào máy ảo (thực hiện theo 1 trong 2 cách):**
    - *Cách 1 (Kéo – Thả trực tiếp):* Mở File Explorer tới thư mục chứa `GiaiPTBacNhat.apk`, giữ chuột trái kéo file `.apk` thả thẳng vào vùng màn hình của cửa sổ LDPlayer.
-   - *Cách 2 (Dùng công cụ APK của máy ảo):* Nhấn biểu tượng **`APK`** (phím tắt `Ctrl + 3`) trên thanh công cụ dọc bên mép phải cửa sổ LDPlayer $\rightarrow$ chọn file `GiaiPTBacNhat.apk` $\rightarrow$ nhấn **`Open`**.
+   - *Cách 2 (Dùng công cụ APK của máy ảo):* Nhấn biểu tượng **`APK`** (phím tắt `Ctrl + 3`) trên thanh công cụ dọc bên mép phải cửa sổ LDPlayer → chọn file `GiaiPTBacNhat.apk` → nhấn **`Open`**.
 3. **Bước 3 – Khởi chạy mô phỏng:** Hệ thống máy ảo tự động giải nén và cài đặt trong khoảng 3 – 5 giây. Biểu tượng ứng dụng **`GiaiPTBacNhat`** xuất hiện trên màn hình chính của LDPlayer; nhấp chuột vào biểu tượng để mở và tương tác bằng chuột/bàn phím máy tính.
 
 ### 4.2. Cài đặt thực tế trên Điện thoại Android thật
 Quy trình triển khai ứng dụng lên điện thoại Android vật lý được thực hiện trực tiếp qua mã QR từ bước `Build`:
 
-1. **Bước 1 – Quét mã QR & Tải gói cài đặt:** Mở trình quét QR trên điện thoại Android, quét mã QR trên hộp thoại `Build` của MIT App Inventor $\rightarrow$ Xác nhận **`Tải xuống` (*Download anyway*)** tệp `GiaiPTBacNhat.apk`.
+1. **Bước 1 – Quét mã QR & Tải gói cài đặt:** Mở trình quét QR trên điện thoại Android, quét mã QR trên hộp thoại `Build` của MIT App Inventor → Xác nhận **`Tải xuống` (*Download anyway*)** tệp `GiaiPTBacNhat.apk`.
 2. **Bước 2 – Cấp quyền cài đặt nguồn ngoài & Xử lý Google Play Protect:**
-   - Nhấn mở tệp `GiaiPTBacNhat.apk` vừa tải về. Nếu cài ứng dụng ngoài CH Play lần đầu, vào **`Cài đặt` (*Settings*)** $\rightarrow$ bật công tắc **`Cho phép từ nguồn này` (*Allow from this source*)**.
-   - Khi hộp thoại bảo mật **Google Play Protect** cảnh báo *"Ứng dụng không xác định"* (do ứng dụng cá nhân tự biên dịch bằng chữ ký mặc định của MIT App Inventor, chưa đăng ký tài khoản nhà phát triển trên Google Play Store) $\rightarrow$ nhấn **`Chi tiết thêm` (*More details*)** $\rightarrow$ chọn **`Vẫn cài đặt` (*Install anyway*)**.
+   - Nhấn mở tệp `GiaiPTBacNhat.apk` vừa tải về. Nếu cài ứng dụng ngoài CH Play lần đầu, vào **`Cài đặt` (*Settings*)** → bật công tắc **`Cho phép từ nguồn này` (*Allow from this source*)**.
+   - Khi hộp thoại bảo mật **Google Play Protect** cảnh báo *"Ứng dụng không xác định"* (do ứng dụng cá nhân tự biên dịch bằng chữ ký mặc định của MIT App Inventor, chưa đăng ký tài khoản nhà phát triển trên Google Play Store) → nhấn **`Chi tiết thêm` (*More details*)** → chọn **`Vẫn cài đặt` (*Install anyway*)**.
 3. **Bước 3 – Hoàn tất & Khởi chạy:** Khi hệ thống thông báo *"Đã cài đặt ứng dụng"*, nhấn **`Mở` (*Open*)** để trải nghiệm thực tế trên điện thoại.
 
 ---
@@ -289,7 +289,7 @@ Dưới đây là chuỗi hình ảnh ghi lại trực tiếp quá trình mở �
 | Kiểm thử bắt lỗi ngoại lệ (Bỏ trống ô nhập) | Kiểm thử giải toán thực tế (`a = 6, b = 12`) |
 | :-: | :-: |
 | <img src="./Image/12_Giao%20di%E1%BB%87n%20%C4%91i%E1%BB%87n%20tho%E1%BA%A3i%20tr%E1%BA%A3%20l%E1%BB%9Di%20b%E1%BB%8F%20tr%E1%BB%91ng.jpeg" alt="Hình 11: Kiểm thử bấm Giải khi bỏ trống dữ liệu trên điện thoại Android" width="260" /> | <img src="./Image/13_Giao%20di%E1%BB%87n%20%C4%91i%E1%BB%87n%20tho%E1%BA%A1i%20k%E1%BA%BFt%20qu%E1%BA%A3%20ph%C6%B0%C6%A1ng%20tr%C3%ACnh%20.jpeg" alt="Hình 12: Kết quả giải phương trình 6x + 12 = 0 ra nghiệm x = -2 trên điện thoại Android" width="260" /> |
-| *Hình 11: Không nhập số mà bấm ngay "Giải phương trình" $\rightarrow$ App không bị văng lỗi, xuất thông báo nhắc nhở rõ ràng.* | *Hình 12: Nhập `a = 6`, `b = 12` ($6x + 12 = 0$) và bấm Giải $\rightarrow$ Nhận về kết quả chính xác `x = -2`.* |
+| *Hình 11: Không nhập số mà bấm ngay "Giải phương trình" → App không bị văng lỗi, xuất thông báo nhắc nhở rõ ràng.* | *Hình 12: Nhập `a = 6`, `b = 12` (`6x + 12 = 0`) và bấm Giải → Nhận về kết quả chính xác `x = -2`.* |
 
 ---
 
@@ -301,17 +301,17 @@ Dưới đây là chuỗi hình ảnh ghi lại trực tiếp quá trình mở �
 | **TC02** | Tại `Screen2` chạm nút **"Quay lại màn hình chính"** | *(Không có)* | Đóng `Screen2` (`close screen`), trở về `Screen1` | Trở về `Screen1` mượt mà, không tạo bản sao màn hình thừa | **Đạt** |
 | **TC03** | Từ `Screen1` chạm nút **"Vào giải toán"** | *(Không có)* | Mở `Screen3` với 2 ô nhập hệ số trống và dòng gợi ý `Hint` | Mở đúng `Screen3`, bố cục cân đối, rõ ràng *(Hình 10)* | **Đạt** |
 | **TC04** | Để trống `a`, `b` (hoặc nhập chữ cái) rồi bấm **"Giải phương trình"** | `a = ""`<br>`b = ""` | Không bị lỗi *Runtime Error*, hiện thông báo nhắc nhập số hợp lệ | Hiển thị: `"Vui lòng nhập đầy đủ số hợp lệ cho a và b!"` *(Hình 11)* | **Đạt** |
-| **TC05** | Nhập hệ số nguyên có nghiệm âm rồi bấm **"Giải phương trình"** | `a = 6`<br>`b = 12` | Phương trình $6x + 12 = 0$ có nghiệm duy nhất $x = -2$ | Hiển thị: `"Kết quả: Nghiệm duy nhất x =-2"` *(Hình 12)* | **Đạt** |
-| **TC06** | Bấm **"Nhập lại"**, thử trường hợp nghiệm dương / thập phân | `a = 2, b = -4`<br>và `a = 4, b = 2` | Xóa sạch số cũ; lần lượt cho nghiệm $x = 2$ và $x = -0.5$ | Nút *Nhập lại* xóa sạch 2 ô; tính đúng $x = 2$ và $x = -0.5$ | **Đạt** |
-| **TC07** | Kiểm thử trường hợp suy biến vô nghiệm ($a = 0, b \neq 0$) | `a = 0`<br>`b = 5` | Không xảy ra lỗi chia cho `0` (*Division by zero*), báo vô nghiệm | Hiển thị: `"Kết quả: Phương trình vô nghiệm."` | **Đạt** |
-| **TC08** | Kiểm thử trường hợp vô số nghiệm ($a = 0, b = 0$) | `a = 0`<br>`b = 0` | Báo phương trình có vô số nghiệm | Hiển thị: `"Kết quả: Phương trình có vô số nghiệm."` | **Đạt** |
+| **TC05** | Nhập hệ số nguyên có nghiệm âm rồi bấm **"Giải phương trình"** | `a = 6`<br>`b = 12` | Phương trình `6x + 12 = 0` có nghiệm duy nhất `x = -2` | Hiển thị: `"Kết quả: Nghiệm duy nhất x =-2"` *(Hình 12)* | **Đạt** |
+| **TC06** | Bấm **"Nhập lại"**, thử trường hợp nghiệm dương / thập phân | `a = 2, b = -4`<br>và `a = 4, b = 2` | Xóa sạch số cũ; lần lượt cho nghiệm `x = 2` và `x = -0.5` | Nút *Nhập lại* xóa sạch 2 ô; tính đúng `x = 2` và `x = -0.5` | **Đạt** |
+| **TC07** | Kiểm thử trường hợp suy biến vô nghiệm (`a = 0, b ≠ 0`) | `a = 0`<br>`b = 5` | Không xảy ra lỗi chia cho `0` (*Division by zero*), báo vô nghiệm | Hiển thị: `"Kết quả: Phương trình vô nghiệm."` | **Đạt** |
+| **TC08** | Kiểm thử trường hợp vô số nghiệm (`a = 0, b = 0`) | `a = 0`<br>`b = 0` | Báo phương trình có vô số nghiệm | Hiển thị: `"Kết quả: Phương trình có vô số nghiệm."` | **Đạt** |
 
 ---
 
 ### 5.3. Đánh giá kết quả thực nghiệm & Hướng phát triển
 
 1. **Đánh giá về tính chính xác và độ ổn định kỹ thuật:**
-   - **Thuật toán chính xác 100%:** Ứng dụng giải quyết trọn vẹn mọi trường hợp của phương trình bậc nhất $ax + b = 0$ (nghiệm nguyên dương, nguyên âm, số thập phân, vô nghiệm, vô số nghiệm), đặc biệt **chặn trước phép chia cho `0`** ở hai nhánh `else if` nên tuyệt đối không xảy ra lỗi sập ứng dụng (*Divide by zero crash*).
+   - **Thuật toán chính xác 100%:** Ứng dụng giải quyết trọn vẹn mọi trường hợp của phương trình bậc nhất `ax + b = 0` (nghiệm nguyên dương, nguyên âm, số thập phân, vô nghiệm, vô số nghiệm), đặc biệt **chặn trước phép chia cho `0`** ở hai nhánh `else if` nên tuyệt đối không xảy ra lỗi sập ứng dụng (*Divide by zero crash*).
    - **Xử lý ngoại lệ an toàn:** Khối kiểm tra `not (is number?)` hoạt động hiệu quả khi người dùng bấm Giải lúc chưa nhập dữ liệu (như minh chứng ở *Hình 11*), bảo vệ ứng dụng khỏi lỗi ép kiểu chuỗi rỗng sang số.
    - **Điều hướng 3 màn hình tối ưu:** Cơ chế kết hợp `open another screen` ở màn hình gốc và `close screen` ở 2 màn hình con giúp tốc độ chuyển trang phản hồi tức thì, không gặp hiện tượng trễ hay chồng lắp màn hình khi bấm qua lại nhiều lần.
 
@@ -323,10 +323,10 @@ Dưới đây là chuỗi hình ảnh ghi lại trực tiếp quá trình mở �
    - *Quan sát thực tế:* Ở *Hình 12* (`Kết quả: Nghiệm duy nhất x =-2`), dấu trừ `-` của số âm nằm hơi sát dấu `=` (nếu thêm một khoảng trắng cuối chuỗi `"Kết quả: Nghiệm duy nhất x = "` hoặc định dạng chuỗi sẽ thoáng mắt hơn). Ngoài ra, với các phép chia không hết như `a = 3, b = 1`, kết quả thập phân tuần hoàn `-0.33333` sẽ hiển thị khá dài.
    - *Hướng nâng cấp:*
      - Sử dụng thêm khối **`format as decimal number`** (trong nhóm `Math`, đặt `places = 2` hoặc `4`) để làm tròn đẹp các nghiệm thập phân vô hạn tuần hoàn.
-     - Bổ sung ảnh biểu tượng riêng (*App Icon*) tại thuộc tính `Icon` của `Screen1` và mở rộng thêm màn hình giải phương trình bậc hai $ax^2 + bx + c = 0$.
+     - Bổ sung ảnh biểu tượng riêng (*App Icon*) tại thuộc tính `Icon` của `Screen1` và mở rộng thêm màn hình giải phương trình bậc hai `ax² + bx + c = 0`.
 
 4. **Tổng kết về công cụ MIT App Inventor:**
-   - Qua thực nghiệm từ khâu thiết kế, lắp khối lệnh, xuất `.apk` / mã `QR` cho đến khi cầm điện thoại thật thao tác nhận kết quả, có thể khẳng định **MIT App Inventor là công cụ nhập môn lập trình di động vô cùng trực quan và hiệu quả**: giúp người học hiểu trọn vẹn vòng đời phát triển một ứng dụng Android thực thụ (UI $\rightarrow$ Logic $\rightarrow$ Build `.APK`/`QR` $\rightarrow$ Kiểm thử giả lập & thiết bị thật) một cách nhẹ nhàng, logic và đầy hứng thú.
+   - Qua thực nghiệm từ khâu thiết kế, lắp khối lệnh, xuất `.apk` / mã `QR` cho đến khi cầm điện thoại thật thao tác nhận kết quả, có thể khẳng định **MIT App Inventor là công cụ nhập môn lập trình di động vô cùng trực quan và hiệu quả**: giúp người học hiểu trọn vẹn vòng đời phát triển một ứng dụng Android thực thụ (UI → Logic → Build `.APK`/`QR` → Kiểm thử giả lập & thiết bị thật) một cách nhẹ nhàng, logic và đầy hứng thú.
 
 ---
 
@@ -342,5 +342,5 @@ MobileBT1/
 
 ### Hướng dẫn mở lại dự án nguồn `.aia` trên MIT App Inventor:
 1. Tải tệp `GiaiPTBacNhat.aia` trong thư mục `file app/` về máy tính.
-2. Truy cập [https://ai2.appinventor.mit.edu](https://ai2.appinventor.mit.edu) $\rightarrow$ chọn menu **`Projects`** $\rightarrow$ **`Import project (.aia) from my computer...`**.
+2. Truy cập [https://ai2.appinventor.mit.edu](https://ai2.appinventor.mit.edu) → chọn menu **`Projects`** → **`Import project (.aia) from my computer...`**.
 3. Chọn tệp `GiaiPTBacNhat.aia` vừa tải để xem toàn bộ thiết kế `Designer`, khối lệnh `Blocks` hoặc nhấn `Build` xuất lại file `.apk` mới bất kỳ lúc nào.
